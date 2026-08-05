@@ -1,0 +1,26 @@
+# Modified by dipfa
+
+"""Constants for the data module."""
+
+PAD = "PAD"
+MASK = "MASK"
+VISIT_START = "VS"
+VISIT_END = "VE"
+CLASS = "CLS"
+REGISTER = "REG"
+UNKNOWN = "UNK"
+TIME_DELTA = "time_delta"
+CAU = "cau"
+DX = "dx"
+LAB = "lab"
+MED = "med"
+PROC = "proc"
+VIT = "vit"
+
+PAD_TOKEN = "[PAD]"
+MASK_TOKEN = "[MASK]"
+VISIT_START_TOKEN = "[VS]"
+VISIT_END_TOKEN = "[VE]"
+CLASS_TOKEN = "[CLS]"
+REGISTER_TOKEN = "[REG]"
+UNKNOWN_TOKEN = "[UNK]"

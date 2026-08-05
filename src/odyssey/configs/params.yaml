@@ -1,0 +1,165 @@
+## User parameter
+STUDY_START: "2015-01-01"
+STUDY_END: "2022-12-31" # NB: This will include patients that survive/die 1 year after STUDY_END
+AGE_MIN: 18 # Minimum age to include
+HOS_DAY_DURATION: 0 # Minimum hospital duration in days for inclusion; if 0: include all 
+BMI_ranges: {'lower': 13, 'upper': 55} # Allowed BMI thresholds
+HF_DX_CRITERIA: ['I110', 'I130', 'I132', 'I42', 'I50']
+
+## Data processing
+# Abbreviations used to reduce string length
+abbreviations:
+  vital_parameters:
+    blood_pressure_diastolic: 'DBP'
+    blood_pressure_systolic: 'SBP'
+    body_temperature: 'BT'
+    pulse_rate: 'PR'
+    respiratory_rate: 'RR'
+    saturation: 'SPO'
+  lab_results:
+    albumin: 'ALB'
+    bilirubin: 'BIL'
+    blood_urea_nitrogen: 'BUN'
+    c_reactive_protein: 'CRP'
+    creatinine: 'CRE'
+    ferritin: 'FER'
+    glucose_fasting: 'FPG'
+    glucose_plasma: 'PG'
+    hemoglobin: 'HB'
+    hemoglobin_glycated: 'HBAC'
+    nt_probnp: 'NTNP'
+    potassium: 'K'
+    sodium: 'NA'
+    transaminase_alanine: 'ALT'
+    transaminase_aspartate: 'AST'
+    troponin_i: 'CTNI'
+    troponin_t: 'CTNT'
+    uric_acid: 'UA'
+  medications:
+    administrations:
+      buccal: 'A'
+      epidural: 'B'
+      external: 'C'
+      inhalation: 'D'
+      intraarterial: 'E'
+      intracutaneous: 'F'
+      intramuscular: 'G'
+      intraperitoneal: 'H'
+      intrapleural: 'I'
+      intrathecal: 'J'
+      intravenous: 'K'
+      local: 'L'
+      nasal: 'M'
+      oral: 'N'
+      prescription: 'O'
+      rectal: 'P'
+      subcutaneous: 'Q'
+      sublingual: 'R'
+
+causes:
+  ANDBSVR: ['ANDNING', 'ANDN']
+  ARYTMI: ['OHJRYTM', 'FF', 'OHJÄRTA']
+  BRSM: ['BRÖSTSM', 'ABRSM']
+  BUKSM: ['AKUTBUK', 'BUK', 'R100', 'AAKUTBUK']
+  CORAI: ['COR', 'ANGIO']
+  DIAB: ['DIABETES']
+  DIARRE: ['DIARRÉ']
+  DYSPNE: ['ADYSPNE', 'ADYSPNÉ']
+  EXTSMÄRT: ['EXTSM']
+  FLIMMER: ['FLIM']
+  HP: ['HÖFTP']
+  HÖFTSK: ['TRHÖFT']
+  INF: ['INFEKT']
+  KP: ['KNÄP']
+  MEP: ['MEDICIN', 'MED', 'AIM']
+  NEDSATT: ['AT', 'ATNER']
+  NJUR: ['NJURALLM', 'NJURP']
+  OPERA: ['OP', 'SVOP']
+  ORP: ['ORTOPED']
+  OSPEC: ['SJUKDOM']
+  RYGG: ['RYGGSM', 'RYGGVÄRK']
+  SVIKT: ['HJÄRTSV']
+  SVIMN: ['SVIMNING', 'SYNCOPE', 'SVIMMAT']
+  URIN: ['UROSMÄRT', 'URINBSVR']
+  UTREDN: ['UTRED']
+  ÖVRIGT: ['ÖVR']
+
+## Clinical prediction tasks
+conditions:
+  # Dx names taken from https://gesund.bund.de/en/icd-code-search/
+  common_conditions:
+    Cancer: ['C25', 'C34', 'C50', 'C61', 'C80']
+    Hypertension: ['I10', 'I11']
+    Acute myocardial infarction: ['I21']
+    Chronic ischaemic heart disease: ['I25']
+    Pulmonary embolism: ['I26']
+    Cardiomyopathy: ['I42']
+    Atrial fibrillation and flutter: ['I48']
+    Heart failure: ['I50']
+    Cerebral infarction: ['I63']
+    Type 2 diabetes mellitus: ['E11']
+    Disorders of lipoprotein metabolism and other lipidaemias: ['E78']
+    Acute renal failure: ['N17']
+    Chronic kidney disease: ['N18']
+    Other chronic obstructive pulmonary disease: ['J44']
+    Fracture of lower leg: ['S72', 'S82', 'S92']
+  rare_conditions:
+    Type 1 diabetes mellitus: ['E10']
+    Substance abuse: ['F11', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17', 'F18', 'F19']
+    
+instability:
+  # Eligible wards ("HF wards") for unplanned hospitalization for HF cohort
+  wards: [
+    "ÖS Med/Ger/Akut", "Medicinklinik", "Kardiologi", "Medicin", "Internmedicin", "Specialistmedicin",
+    "MS Medicin o Akutmottagning", "M210 Medicin Lidköping", "Akutmedicin & Geriatrik", "M360 Kardiologi", 
+    "Infektion-hematologi-hud", "MS Geriatrik", "Geriatrik neurologi och rehabilitering", "Thorax",
+    "M220 Medicin Falköping", "M420 AVA", "Infektion", "M330 Infektion", "Njurmedicin", "M350 Njurmedicin",
+    "Lungmedicin, Allergologi och Palliativ medicin", "M130 Lungmedicin och neurologi", "M120 Hematologi",
+    "M110 Stroke och rehabilitering", "Akutmedicin", "M230 Medicin Mariestad", "K250 Palliativ vård",
+    "M160 Medicin slutenvård", "M110 Stroke, neurologi och rehabilitering", "M130 Lungmedicin och medicin",
+    "Klinik för nära vård",  "M365 Mag och tarm", "M390 Geriatrik"
+  ]
+  # Eligible KVÅ procedure codes for unplanned hospitalization for HF cohort that occur not in "HF wards"
+  procedures:
+    kka_codes: ['F', 'G', 'J', 'N', 'TF', 'V', 'XF', 'ZF']
+    kma_codes: ['AF', 'AG', 'AP', 'DF', 'DG', 'DP']
+    other: ['XS100']
+
+diagnosis:
+  diabetes_mellitus: ['E10', 'E11']
+  atrial_fibrillation: ['I48']
+  copd': ['J44']
+  chronic_kidney_disease: ['N18']
+  cardiovascular_implant: ['Z95']
+
+tasks:
+  # time = prediction window in years
+  mortality:
+    time: 1 
+  instability:
+    time: 1
+    dura_min: 2 # minimal hopsital duration for inclusion in days
+  diagnosis:
+    time: 1
+
+hosp_validation:
+  cross:
+    internal: ['FSS', 'KLV', 'NU', 'SU', 'SÄS']
+    cross: [['AL'], ['SKAS']] # NB nested list
+  single: ['AL', 'KLV', 'NU', 'SKAS', 'SU', 'SÄS']
+  map: # standardize hospitals
+    AL: H5
+    KLV: H1
+    NU: H2 
+    SKAS: H6
+    SU: H3
+    SÄS: H4
+
+eval:
+  # Base settings
+  tasks: ['instability_1year', 'mortality_1year'] # 'mortality_1year'
+  dataset: "cdw"
+  trajectories: ['initial', 'initial'] # 'recent'
+  models: ['XGB', 'cehr_bert', 'cehr_xlnet', 'cehr_modernbert', 'ehr_llama', 'ehr_mamba', 'ehr_mamba2']
+  max_len: 512
+  cfg: "medium"
